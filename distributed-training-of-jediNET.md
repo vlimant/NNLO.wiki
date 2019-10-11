@@ -24,13 +24,15 @@ get a node
 > salloc --partition gpu --gres=gpu:v100-32gb:4 --cpus-per-task 5 --nodes 1 --ntasks-per-node 4 --ntasks=4
 
 get software
-> module load gcc
-> module load openmpi2
-> module load python3
-> module load python3-mpi4py
-> module load lib/hdf5/1.8.21-openmpi2
-> module load cuda/10.1.243_418.87.00
-> module load nccl
+```
+module load gcc
+module load openmpi2
+module load python3
+module load python3-mpi4py
+module load lib/hdf5/1.8.21-openmpi2
+module load cuda/10.1.243_418.87.00
+module load nccl
+```
 
 run mpi 
 > mpirun -np $SLURM_NTASKS --tag-output  python3 OptimizationDriver.py --loss categorical_crossentropy --epochs 1000 --batch 200 --model examples/example_jedi_torch.py --early "val_loss,~<,4" --checkpoint jedi-3 --mode gem --worker-optimizer adam  --block-size 3 --epoch 1 --opt-restore --num-iteration 20
